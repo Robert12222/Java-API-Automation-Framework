@@ -1,0 +1,141 @@
+name: API Automation Tests
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  api-tests:
+
+    name: REST Assured API Regression
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    env:
+      API_BASE_URL: http://localhost:3001
+      API_USERNAME: admin
+      API_PASSWORD: password123
+      RESTFUL_BOOKER_COMMIT: 619d03162c050baae7d22fdcf983a22f9da6faed
+
+    steps:
+
+      - name: Checkout automation framework
+        uses: actions/checkout@v5
+
+      - name: Configure Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Verify environment
+        run: |
+          java -version
+          mvn -version
+          docker --version
+          git --version
+
+      - name: Checkout pinned Restful Booker source
+        run: |
+          git clone https://github.com/mwinteringham/restful-booker.git "$RUNNER_TEMP/restful-booker"
+
+          git -C "$RUNNER_TEMP/restful-booker" checkout --detach "$RESTFUL_BOOKER_COMMIT"
+
+          git -C "$RUNNER_TEMP/restful-booker" rev-parse HEAD
+
+      - name: Build Restful Booker Docker image
+        run: |
+          docker build \
+            -t restful-booker-local \
+            "$RUNNER_TEMP/restful-booker"
+
+      - name: Start Restful Booker container
+        run: |
+          docker run -d \
+            --name restful-booker \
+            -p 127.0.0.1:3001:3001 \
+            restful-booker-local
+
+          docker ps
+
+      - name: Wait for API readiness
+        run: |
+          for attempt in {1..30}; do
+
+            STATUS=$(curl \
+              --silent \
+              --output /dev/null \
+              --write-out "%{http_code}" \
+              --max-time 5 \
+              "$API_BASE_URL/ping" || true)
+
+            if [ "$STATUS" = "201" ]; then
+              echo "Restful Booker API is ready"
+              exit 0
+            fi
+
+            echo "Attempt $attempt: API not ready"
+            sleep 2
+
+          done
+
+          echo "API failed to become ready"
+          exit 1
+
+      - name: Execute API regression tests
+        run: |
+          mvn -B clean test \
+            "-DbaseUrl=$API_BASE_URL" \
+            "-Dparallel=methods" \
+            "-DthreadCount=4"
+
+      - name: Upload ExtentReports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: api-extent-reports
+          path: target/reports/
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Upload Surefire test results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: api-surefire-results
+          path: target/surefire-reports/
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Upload failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: api-failure-diagnostics
+          path: target/diagnostics/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Inspect container status
+        if: always()
+        run: |
+          docker ps -a \
+            --filter name=restful-booker
+
+      - name: Clean up Docker container
+        if: always()
+        run: |
+          docker rm -f restful-booker || true
