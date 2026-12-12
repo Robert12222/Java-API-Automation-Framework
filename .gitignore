@@ -1,0 +1,43 @@
+# Maven build output
+target/
+
+# IDE configuration
+.vscode/
+.idea/
+.settings/
+.classpath
+.project
+*.iml
+
+# Compiled Java files
+*.class
+
+# Logs and reports
+*.log
+logs/
+reports/
+diagnostics/
+screenshots/
+evidence/
+test-output/
+
+# Generated benchmark results
+benchmarks/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets.properties
+credentials.properties
+*.pem
+*.key
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.bak

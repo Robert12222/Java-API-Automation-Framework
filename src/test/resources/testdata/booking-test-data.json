@@ -1,0 +1,59 @@
+
+[
+    {
+        "scenario": "Standard booking",
+        "firstname": "Standard",
+        "lastname": "Tester",
+        "totalprice": 250,
+        "depositpaid": true,
+        "additionalneeds": "Breakfast"
+    },
+    {
+        "scenario": "Unpaid deposit",
+        "firstname": "Unpaid",
+        "lastname": "Tester",
+        "totalprice": 350,
+        "depositpaid": false,
+        "additionalneeds": "Dinner"
+    },
+    {
+        "scenario": "Minimum positive price",
+        "firstname": "LowPrice",
+        "lastname": "Tester",
+        "totalprice": 1,
+        "depositpaid": true,
+        "additionalneeds": "Breakfast"
+    },
+    {
+        "scenario": "Zero price",
+        "firstname": "ZeroPrice",
+        "lastname": "Tester",
+        "totalprice": 0,
+        "depositpaid": false,
+        "additionalneeds": "None"
+    },
+    {
+        "scenario": "High value booking",
+        "firstname": "HighPrice",
+        "lastname": "Tester",
+        "totalprice": 100000,
+        "depositpaid": true,
+        "additionalneeds": "Dinner"
+    },
+    {
+        "scenario": "Special characters",
+        "firstname": "Anne-Marie",
+        "lastname": "O'Connor",
+        "totalprice": 500,
+        "depositpaid": true,
+        "additionalneeds": "Airport transfer & breakfast"
+    },
+    {
+        "scenario": "Empty additional needs",
+        "firstname": "EmptyNeeds",
+        "lastname": "Tester",
+        "totalprice": 150,
+        "depositpaid": false,
+        "additionalneeds": ""
+    }
+]

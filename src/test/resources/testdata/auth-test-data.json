@@ -1,0 +1,39 @@
+
+[
+    {
+        "scenario": "Valid credentials",
+        "username": "${VALID_USERNAME}",
+        "password": "${VALID_PASSWORD}",
+        "expectedSuccess": true
+    },
+    {
+        "scenario": "Invalid username",
+        "username": "invalid_user",
+        "password": "${VALID_PASSWORD}",
+        "expectedSuccess": false
+    },
+    {
+        "scenario": "Invalid password",
+        "username": "${VALID_USERNAME}",
+        "password": "invalid_password",
+        "expectedSuccess": false
+    },
+    {
+        "scenario": "Invalid username and password",
+        "username": "invalid_user",
+        "password": "invalid_password",
+        "expectedSuccess": false
+    },
+    {
+        "scenario": "Empty username",
+        "username": "",
+        "password": "${VALID_PASSWORD}",
+        "expectedSuccess": false
+    },
+    {
+        "scenario": "Empty password",
+        "username": "${VALID_USERNAME}",
+        "password": "",
+        "expectedSuccess": false
+    }
+]

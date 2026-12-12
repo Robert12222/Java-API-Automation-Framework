@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.automation</groupId>
+    <artifactId>java-api-automation</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+
+        <!-- Java Configuration -->
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Dependency Versions -->
+        <rest-assured.version>5.5.6</rest-assured.version>
+        <testng.version>7.10.2</testng.version>
+        <jackson.version>2.19.2</jackson.version>
+        <slf4j.version>1.7.36</slf4j.version>
+        <extentreports.version>5.1.2</extentreports.version>
+
+        <!-- Plugin Versions -->
+        <compiler.version>3.14.1</compiler.version>
+        <surefire.version>3.5.4</surefire.version>
+
+        <!-- Test Execution Configuration -->
+        <parallel>methods</parallel>
+        <threadCount>4</threadCount>
+        <dataProviderThreadCount>1</dataProviderThreadCount>
+
+    </properties>
+
+    <dependencies>
+
+        <!-- REST Assured -->
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>rest-assured</artifactId>
+            <version>${rest-assured.version}</version>
+        </dependency>
+
+        <!-- JSON Schema Validation -->
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>json-schema-validator</artifactId>
+            <version>${rest-assured.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- TestNG -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Jackson JSON Processing -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
+
+        <!-- SLF4J Logging API -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>${slf4j.version}</version>
+        </dependency>
+
+        <!-- SLF4J Logging Implementation -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>${slf4j.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- ExtentReports -->
+        <dependency>
+            <groupId>com.aventstack</groupId>
+            <artifactId>extentreports</artifactId>
+            <version>${extentreports.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+
+        <plugins>
+
+            <!-- Java Compiler -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${compiler.version}</version>
+
+                <configuration>
+                    <release>${maven.compiler.release}</release>
+                    <encoding>${project.build.sourceEncoding}</encoding>
+                </configuration>
+            </plugin>
+
+            <!-- TestNG Execution -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${surefire.version}</version>
+
+                <configuration>
+
+                    <!-- Parallel Execution -->
+                    <parallel>${parallel}</parallel>
+                    <threadCount>${threadCount}</threadCount>
+                    <perCoreThreadCount>false</perCoreThreadCount>
+
+                    <!-- TestNG Configuration -->
+                    <properties>
+
+                        <property>
+                            <name>dataproviderthreadcount</name>
+                            <value>${dataProviderThreadCount}</value>
+                        </property>
+
+                        <!-- ExtentReports Listener -->
+                        <property>
+                            <name>listener</name>
+                            <value>listeners.TestListener</value>
+                        </property>
+
+                    </properties>
+
+                    <!-- Reporting Configuration -->
+                    <systemPropertyVariables>
+                        <parallel>${parallel}</parallel>
+                        <threadCount>${threadCount}</threadCount>
+                        <dataProviderThreadCount>${dataProviderThreadCount}</dataProviderThreadCount>
+                    </systemPropertyVariables>
+
+                    <!-- Surefire Reports -->
+                    <reportsDirectory>
+                        ${project.build.directory}/surefire-reports
+                    </reportsDirectory>
+
+                    <!-- Failure Configuration -->
+                    <testFailureIgnore>false</testFailureIgnore>
+                    <failIfNoTests>true</failIfNoTests>
+
+                </configuration>
+
+            </plugin>
+
+        </plugins>
+
+    </build>
+
+</project>
