@@ -6,7 +6,7 @@ Set-Location (Split-Path -Parent $PSScriptRoot)
 $baseUrl = "http://localhost:3001"
 $threadCounts = @(1, 2, 4, 6, 8)
 $repetitions = 3
-$expectedTests = 51
+$expectedTests = 59
 
 $timestamp = Get-Date -Format "yyyy-MM-dd_HH-mm-ss"
 $outputFolder = "benchmarks/$timestamp"
